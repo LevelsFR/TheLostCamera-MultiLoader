@@ -1,3 +1,16 @@
+# The Lost Camera v1.0.0
+
+## New
+
+- First stable release for Fabric and NeoForge on Minecraft 26.1.2, 26.2 and 26.3.
+
+## Changes
+
+- Applied camera zoom to the rendered view and camera field of view on both loaders.
+- Kept the camera viewfinder visible while replacing the vanilla HUD, then restored the previous HUD setting.
+- Captured photographs after world rendering on both loaders and report render-target failures as capture errors.
+- Reduced the photograph information button size.
+
 # The Lost Camera v0.5
 
 ## New

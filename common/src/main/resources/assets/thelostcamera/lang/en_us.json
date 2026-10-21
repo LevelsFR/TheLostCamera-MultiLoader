@@ -80,6 +80,7 @@
   "gui.thelostcamera.album.unknown_structure": "Unknown structure %s",
   "gui.thelostcamera.album_missing": "The album is no longer in your hand.",
   "gui.thelostcamera.camera.ruin_lock": "FORGOTTEN STRUCTURE FRAMED",
+  "gui.thelostcamera.camera.zoom_hint": "Mouse wheel: adjust zoom",
   "gui.thelostcamera.invalid_photograph": "This photograph is damaged.",
   "gui.thelostcamera.loading_photograph": "Developing photograph...",
   "gui.thelostcamera.photo.metadata": "Photo information",

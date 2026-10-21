@@ -29,8 +29,8 @@ public final class PhotoScreen extends Screen {
     private static final int GOLD = 0xFF9A6427;
     private static final int PHOTO_BORDER = 0xFFC8A879;
     private static final int FAVORITE_BORDER = 0xFFFFC857;
-    private static final int INFO_BUTTON_WIDTH = 62;
-    private static final int INFO_BUTTON_HEIGHT = 22;
+    private static final int INFO_BUTTON_WIDTH = 50;
+    private static final int INFO_BUTTON_HEIGHT = 18;
     private static final int INFO_BUTTON_MARGIN = 10;
     private static final DateTimeFormatter DATE_FORMAT = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm")
             .withZone(ZoneId.systemDefault());

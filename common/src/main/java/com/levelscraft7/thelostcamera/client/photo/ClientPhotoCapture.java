@@ -53,6 +53,7 @@ public final class ClientPhotoCapture {
     private static UUID lastPlayerId;
     private static boolean frameInFlight;
     private static int requiredFrames;
+    private static boolean hideHudDuringCapture = true;
     private static CameraZoomManager.CaptureProfile captureProfile;
     private static final List<BufferedImage> capturedFrames = new ArrayList<>();
 
@@ -76,7 +77,7 @@ public final class ClientPhotoCapture {
         }
 
         previousHudHidden = ClientPlatform.isHudHidden(minecraft);
-        if (!previousHudHidden) {
+        if (hideHudDuringCapture && !previousHudHidden) {
             ClientPlatform.setHudHidden(minecraft, true);
         }
 
@@ -132,9 +133,20 @@ public final class ClientPhotoCapture {
             return;
         }
 
-        frameInFlight = true;
-        Screenshot.takeScreenshot(ClientPlatform.mainRenderTarget(minecraft), nativeImage ->
-                acceptExposureFrame(minecraft, imageId, nativeImage));
+        try {
+            frameInFlight = true;
+            Screenshot.takeScreenshot(ClientPlatform.mainRenderTarget(minecraft), nativeImage ->
+                    acceptExposureFrame(minecraft, imageId, nativeImage));
+        } catch (RuntimeException exception) {
+            TheLostCamera.LOGGER.error("Unable to access the rendered frame for photograph {}", imageId, exception);
+            UUID failedImage = pendingImageId;
+            reset(minecraft);
+            failCapture(failedImage);
+        }
+    }
+
+    public static void setHideHudDuringCapture(boolean hideHud) {
+        hideHudDuringCapture = hideHud;
     }
 
     public static boolean isCapturing() {

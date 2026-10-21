@@ -1,7 +1,7 @@
 <component name="ProjectRunConfigurationManager">
-  <configuration name="The Lost Camera 26.3 Fabric Client" type="GradleRunConfiguration" factoryName="Gradle">
+  <configuration name="The Lost Camera - 26.3 - Fabric - Client" type="GradleRunConfiguration" factoryName="Gradle">
     <ExternalSystemSettings>
-      <option name="executionName" value="26.3 Fabric Client" />
+      <option name="executionName" value="The Lost Camera - 26.3 - Fabric - Client" />
       <option name="externalProjectPath" value="$PROJECT_DIR$/versions/26.3" />
       <option name="externalSystemIdString" value="GRADLE" />
       <option name="scriptParameters" value="--console=plain" />

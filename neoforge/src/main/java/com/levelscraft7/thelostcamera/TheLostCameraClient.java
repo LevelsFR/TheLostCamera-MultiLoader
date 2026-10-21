@@ -6,6 +6,7 @@ import com.levelscraft7.thelostcamera.client.gui.AlbumScreen;
 import com.levelscraft7.thelostcamera.client.gui.PhotoScreen;
 import com.levelscraft7.thelostcamera.client.network.ClientPayloadHandlers;
 import com.levelscraft7.thelostcamera.client.photo.ClientPhotoCache;
+import com.levelscraft7.thelostcamera.client.photo.ClientPhotoCapture;
 import com.levelscraft7.thelostcamera.network.ClientPayloadBridge;
 import com.levelscraft7.thelostcamera.network.ClientUiBridge;
 import com.levelscraft7.thelostcamera.client.render.PhotoFrameRenderer;
@@ -57,6 +58,7 @@ public final class TheLostCameraClient {
     private static void clientSetup(FMLClientSetupEvent event) {
         NeoForge.EVENT_BUS.register(new NeoForgeClientEvents());
         ClientPhotoCache.initialize();
+        ClientPhotoCapture.setHideHudDuringCapture(false);
     }
 }
 

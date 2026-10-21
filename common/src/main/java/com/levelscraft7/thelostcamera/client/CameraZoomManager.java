@@ -131,7 +131,11 @@ public final class CameraZoomManager {
         return true;
     }
 
-    public static float fov() {
+    public static float fov(float baseFov) {
+        return Mth.clamp(baseFov * MIN_FOCAL_MM / focalLengthMm, 1.0F, baseFov);
+    }
+
+    private static float fov() {
         return Mth.clamp(63.0F * MIN_FOCAL_MM / focalLengthMm, 16.0F, 63.0F);
     }
 

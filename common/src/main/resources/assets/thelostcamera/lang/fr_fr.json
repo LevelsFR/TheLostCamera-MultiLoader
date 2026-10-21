@@ -68,6 +68,7 @@
   "gui.thelostcamera.album.unknown_structure": "Structure inconnue %s",
   "gui.thelostcamera.album_missing": "L’album n’est plus dans votre main.",
   "gui.thelostcamera.camera.ruin_lock": "STRUCTURE OUBLIÉE CADRÉE",
+  "gui.thelostcamera.camera.zoom_hint": "Molette : régler le zoom",
   "gui.thelostcamera.invalid_photograph": "Cette photographie est endommagée.",
   "gui.thelostcamera.loading_photograph": "Développement de la photographie...",
   "gui.thelostcamera.photo.metadata": "Informations photographiques",

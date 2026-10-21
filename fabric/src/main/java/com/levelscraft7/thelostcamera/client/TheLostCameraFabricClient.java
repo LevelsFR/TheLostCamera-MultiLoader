@@ -4,6 +4,7 @@ import com.levelscraft7.thelostcamera.client.gui.AlbumScreen;
 import com.levelscraft7.thelostcamera.client.gui.PhotoScreen;
 import com.levelscraft7.thelostcamera.client.network.ClientPayloadHandlers;
 import com.levelscraft7.thelostcamera.client.photo.ClientPhotoCache;
+import com.levelscraft7.thelostcamera.client.photo.ClientPhotoCapture;
 import com.levelscraft7.thelostcamera.client.render.PhotoFrameRenderer;
 import com.levelscraft7.thelostcamera.network.ClientPayloadBridge;
 import com.levelscraft7.thelostcamera.network.ClientUiBridge;
@@ -39,7 +40,9 @@ public final class TheLostCameraFabricClient implements ClientModInitializer {
                 ClientPayloadHandlers::handleAlbumSnapshot
         );
         ClientPhotoCache.initialize();
+        ClientPhotoCapture.setHideHudDuringCapture(false);
         BlockEntityRendererRegistry.register(ModBlockEntities.PHOTO_FRAME.get(), PhotoFrameRenderer::new);
+        FabricCameraHud.register();
         ClientTickEvents.END_CLIENT_TICK.register(client -> CameraClientEvents.onClientTick());
         ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> CameraClientEvents.onLogout());
         HudElementRegistry.addLast(HUD_ELEMENT, (graphics, delta) -> CameraClientEvents.renderOverlay(graphics));

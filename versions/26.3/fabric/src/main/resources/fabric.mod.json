@@ -12,7 +12,7 @@
     "main": ["com.levelscraft7.thelostcamera.TheLostCameraFabric"],
     "client": ["com.levelscraft7.thelostcamera.client.TheLostCameraFabricClient"]
   },
-  "mixins": ["thelostcamera.mixins.json"],
+  "mixins": ["thelostcamera.mixins.json", "thelostcamera.fabric.mixins.json"],
   "depends": {
     "fabricloader": ">=0.19.5",
     "minecraft": "=26.3",

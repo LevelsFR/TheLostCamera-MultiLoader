@@ -1,5 +1,5 @@
 <component name="ProjectRunConfigurationManager">
-  <configuration name="The Lost Camera - Assemble all versions" type="GradleRunConfiguration" factoryName="Gradle">
+  <configuration name="The Lost Camera - Assemble All Versions" type="GradleRunConfiguration" factoryName="Gradle">
     <ExternalSystemSettings>
       <option name="executionName" value="assembleAllVersions" />
       <option name="externalProjectPath" value="$PROJECT_DIR$" />

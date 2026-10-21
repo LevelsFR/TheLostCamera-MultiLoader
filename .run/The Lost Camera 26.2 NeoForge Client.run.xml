@@ -1,7 +1,7 @@
 <component name="ProjectRunConfigurationManager">
-  <configuration name="The Lost Camera 26.2 NeoForge Client" type="GradleRunConfiguration" factoryName="Gradle">
+  <configuration name="The Lost Camera - 26.2 - NeoForge - Client" type="GradleRunConfiguration" factoryName="Gradle">
     <ExternalSystemSettings>
-      <option name="executionName" value="26.2 NeoForge Client" />
+      <option name="executionName" value="The Lost Camera - 26.2 - NeoForge - Client" />
       <option name="externalProjectPath" value="$PROJECT_DIR$/versions/26.2" />
       <option name="externalSystemIdString" value="GRADLE" />
       <option name="scriptParameters" value="--console=plain" />

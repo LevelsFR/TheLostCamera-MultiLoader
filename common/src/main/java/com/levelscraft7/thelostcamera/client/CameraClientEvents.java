@@ -20,12 +20,12 @@ import net.minecraft.world.item.ItemStack;
 public final class CameraClientEvents {
     private static final Identifier VIEWFINDER = Identifier.fromNamespaceAndPath(
             TheLostCamera.MOD_ID, "textures/gui/viewfinder.png");
-    private static final Identifier DARK_PANEL = Identifier.fromNamespaceAndPath(
-            TheLostCamera.MOD_ID, "textures/gui/dark_panel.png");
+    private static final int OUTSIDE_FRAME_COLOR = 0xFF080808;
     private static final int EXPOSURE_TEXT = 0xFFFFF2D0;
     private static final int EXPOSURE_PANEL = 0xB0000000;
     private static final int EXPOSURE_BORDER = 0xFFD2A65A;
     private static final int RUIN_LOCK_TEXT = 0xFFFFE3A0;
+    private static Boolean hudHiddenBeforeCamera;
 
     private CameraClientEvents() {
     }
@@ -33,7 +33,7 @@ public final class CameraClientEvents {
     /** Returns true when the loader event must be canceled after drawing the viewfinder. */
     public static boolean renderOverlay(GuiGraphicsExtractor graphics) {
         Minecraft minecraft = Minecraft.getInstance();
-        if (!isCameraActive() || ClientPhotoCapture.isCapturing()) {
+        if (ClientPlatform.hasScreen(minecraft) || !isCameraActive()) {
             return false;
         }
         minecraft.options.setCameraType(CameraType.FIRST_PERSON);
@@ -49,8 +49,18 @@ public final class CameraClientEvents {
         return isCameraActive() || ClientPhotoCapture.isCapturing();
     }
 
-    public static float fov() {
-        return CameraZoomManager.fov();
+    public static boolean shouldSuppressVanillaHud() {
+        Minecraft minecraft = Minecraft.getInstance();
+        return !ClientPlatform.hasScreen(minecraft) && (isCameraActive() || ClientPhotoCapture.isCapturing());
+    }
+
+    public static boolean shouldUseCameraFov() {
+        Minecraft minecraft = Minecraft.getInstance();
+        return !ClientPlatform.hasScreen(minecraft) && (isCameraActive() || ClientPhotoCapture.isCapturing());
+    }
+
+    public static float fov(float baseFov) {
+        return CameraZoomManager.fov(baseFov);
     }
 
     public static CameraAngles cameraAngles() {
@@ -60,16 +70,41 @@ public final class CameraClientEvents {
     }
 
     public static void onClientTick() {
-        CameraZoomManager.update((isCameraActive() || ClientPhotoCapture.isCapturing())
-                && !ClientPlatform.hasScreen(Minecraft.getInstance()));
+        Minecraft minecraft = Minecraft.getInstance();
+        boolean cameraHudActive = shouldSuppressVanillaHud();
+        updateCameraHudVisibility(minecraft, cameraHudActive);
+        CameraZoomManager.update(cameraHudActive);
+    }
+
+    public static void onRenderFrame() {
         ClientPhotoCapture.onRenderFrame();
     }
 
     public static void onLogout() {
+        updateCameraHudVisibility(Minecraft.getInstance(), false);
         ClientAlbumState.clear();
         ClientPhotoCache.clear();
         CameraShutterEffect.reset();
         CameraShakeManager.reset();
+    }
+
+    private static void updateCameraHudVisibility(Minecraft minecraft, boolean cameraHudActive) {
+        if (cameraHudActive) {
+            if (hudHiddenBeforeCamera == null) {
+                hudHiddenBeforeCamera = ClientPlatform.isHudHidden(minecraft);
+            }
+            if (ClientPlatform.isHudHidden(minecraft)) {
+                ClientPlatform.setHudHidden(minecraft, false);
+            }
+            return;
+        }
+
+        if (hudHiddenBeforeCamera != null) {
+            if (ClientPlatform.isHudHidden(minecraft) != hudHiddenBeforeCamera) {
+                ClientPlatform.setHudHidden(minecraft, hudHiddenBeforeCamera);
+            }
+            hudHiddenBeforeCamera = null;
+        }
     }
 
     /** Consumes the first Escape press while the viewfinder is active. */
@@ -125,6 +160,15 @@ public final class CameraClientEvents {
                 frameSize, frameSize, 512, 384, 512, 384);
         drawExposureHud(graphics, minecraft, x, y, frameSize);
 
+        Component zoomHint = Component.translatable("gui.thelostcamera.camera.zoom_hint");
+        int hintWidth = minecraft.font.width(zoomHint);
+        int hintHeight = minecraft.font.lineHeight + 8;
+        int hintX = x + (frameSize - hintWidth - 16) / 2;
+        int hintY = y + 31;
+        graphics.fill(hintX, hintY, hintX + hintWidth + 16, hintY + hintHeight, EXPOSURE_PANEL);
+        graphics.outline(hintX, hintY, hintWidth + 16, hintHeight, EXPOSURE_BORDER);
+        graphics.text(minecraft.font, zoomHint.getVisualOrderText(), hintX + 8, hintY + 4, EXPOSURE_TEXT, true);
+
         if (CameraZoomManager.hasFramedRuin()) {
             Component lock = Component.translatable("gui.thelostcamera.camera.ruin_lock");
             graphics.text(minecraft.font, lock.getVisualOrderText(),
@@ -153,8 +197,7 @@ public final class CameraClientEvents {
 
     private static void drawPanel(GuiGraphicsExtractor graphics, int x, int y, int width, int height) {
         if (width > 0 && height > 0) {
-            graphics.blit(RenderPipelines.GUI_TEXTURED, DARK_PANEL, x, y, 0.0F, 0.0F,
-                    width, height, 1, 1, 1, 1);
+            graphics.fill(x, y, x + width, y + height, OUTSIDE_FRAME_COLOR);
         }
     }
 

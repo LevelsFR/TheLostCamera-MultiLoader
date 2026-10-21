@@ -37,12 +37,6 @@ tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8'
 }
 
-// Minecraft 26.3's LWJGL native path can corrupt its bundled allocator on this Windows/OpenGL setup.
-// Keep the workaround scoped to the development client run; it does not alter the released mod JAR.
-tasks.named('runClient') {
-    jvmArgs '-Dorg.lwjgl.system.allocator=system'
-}
-
 processResources {
     duplicatesStrategy = DuplicatesStrategy.INCLUDE
     inputs.property 'version', project.version

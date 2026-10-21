@@ -49,9 +49,17 @@ public final class ClientPlatform {
 
     public static RenderTarget mainRenderTarget(Minecraft minecraft) {
         try {
-            return (RenderTarget) invoke(minecraft.gameRenderer, "getMainRenderTarget");
+            return (RenderTarget) invoke(minecraft, "getMainRenderTarget");
         } catch (IllegalStateException ignored) {
-            return (RenderTarget) invoke(minecraft.gameRenderer, "mainRenderTarget");
+            try {
+                return (RenderTarget) invoke(minecraft.gameRenderer, "getMainRenderTarget");
+            } catch (IllegalStateException ignoredRendererGetter) {
+                try {
+                    return (RenderTarget) invoke(minecraft.gameRenderer, "mainRenderTarget");
+                } catch (IllegalStateException ignoredRendererMethod) {
+                    throw new IllegalStateException("Unable to locate the main client render target");
+                }
+            }
         }
     }
 

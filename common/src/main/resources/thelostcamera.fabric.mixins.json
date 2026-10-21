@@ -1,0 +1,13 @@
+{
+  "required": true,
+  "package": "com.levelscraft7.thelostcamera.fabric.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "client": [
+    "CameraFovMixin",
+    "GameRendererMixin",
+    "MouseHandlerMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

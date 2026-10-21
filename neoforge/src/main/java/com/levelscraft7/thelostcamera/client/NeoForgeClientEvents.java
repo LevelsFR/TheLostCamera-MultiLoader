@@ -5,14 +5,22 @@ import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
 import net.neoforged.neoforge.client.event.InputEvent;
 import net.neoforged.neoforge.client.event.RenderFrameEvent;
 import net.neoforged.neoforge.client.event.RenderGuiLayerEvent;
+import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
 import net.neoforged.neoforge.client.event.RenderHandEvent;
 import net.neoforged.neoforge.client.event.ViewportEvent;
+import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
 
 /** NeoForge event adapter for the loader-neutral camera behavior. */
 public final class NeoForgeClientEvents {
     @SubscribeEvent
     public void renderOverlay(RenderGuiLayerEvent.Pre event) {
-        if (CameraClientEvents.renderOverlay(event.getGuiGraphics())) {
+        if (!CameraClientEvents.shouldSuppressVanillaHud()) {
+            return;
+        }
+        if (VanillaGuiLayers.CAMERA_OVERLAYS.equals(event.getName())) {
+            CameraClientEvents.renderOverlay(event.getGuiGraphics());
+        }
+        if (event.getName().getNamespace().equals("minecraft")) {
             event.setCanceled(true);
         }
     }
@@ -33,8 +41,8 @@ public final class NeoForgeClientEvents {
 
     @SubscribeEvent
     public void applyCameraFov(ViewportEvent.ComputeFov event) {
-        if (CameraClientEvents.shouldHideHand()) {
-            event.setFOV(CameraClientEvents.fov());
+        if (CameraClientEvents.shouldUseCameraFov()) {
+            event.setFOV(CameraClientEvents.fov(event.getFOV()));
         }
     }
 
@@ -49,6 +57,11 @@ public final class NeoForgeClientEvents {
     @SubscribeEvent
     public void captureFrame(RenderFrameEvent.Pre event) {
         CameraClientEvents.onClientTick();
+    }
+
+    @SubscribeEvent
+    public void captureRenderedFrame(RenderLevelStageEvent.AfterLevel event) {
+        CameraClientEvents.onRenderFrame();
     }
 
     @SubscribeEvent
